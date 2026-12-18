@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lección 01 - Mapa General: Organización Empresarial</title>
+    <style>
+        :root {
+            --bg: #fafaf9;
+            --fg: #1c1917;
+            --accent: #b45309;
+            --blue: #0369a1;
+            --purple: #7c3aed;
+            --green: #059669;
+            --border: #d6d3d1;
+            --card-bg: #ffffff;
+            --highlight: #fef3c7;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: var(--bg);
+            color: var(--fg);
+            line-height: 1.7;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--accent);
+        }
+        .header h1 { font-size: 2rem; margin-bottom: 0.25rem; }
+        .header .subtitle { color: #78716c; font-size: 0.95rem; }
+        .lesson-num {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.2rem 0.75rem;
+            border-radius: 3px;
+            font-family: monospace;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+        h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.25rem;
+        }
+        h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-top: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+        .topic-1 h3 { color: var(--accent); }
+        .topic-2 h3 { color: var(--blue); }
+        .topic-3 h3 { color: var(--purple); }
+        .topic-4 h3 { color: var(--green); }
+        .definition {
+            background: var(--card-bg);
+            border-left: 3px solid var(--accent);
+            padding: 0.75rem 1rem;
+            margin: 0.75rem 0;
+            font-style: italic;
+        }
+        .topic-1 .definition { border-left-color: var(--accent); }
+        .topic-2 .definition { border-left-color: var(--blue); }
+        .topic-3 .definition { border-left-color: var(--purple); }
+        .topic-4 .definition { border-left-color: var(--green); }
+        .key-concept {
+            background: var(--highlight);
+            padding: 0.75rem 1rem;
+            border-radius: 4px;
+            margin: 0.75rem 0;
+            font-weight: 600;
+        }
+        ul, ol { padding-left: 1.5rem; margin: 0.5rem 0; }
+        li { margin: 0.3rem 0; }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin: 0.75rem 0;
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 0.75rem;
+            border-radius: 4px;
+        }
+        .card strong { display: block; margin-bottom: 0.25rem; }
+        .topic-1 .card strong { color: var(--accent); }
+        .topic-2 .card strong { color: var(--blue); }
+        .topic-3 .card strong { color: var(--purple); }
+        .topic-4 .card strong { color: var(--green); }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.75rem 0;
+            font-size: 0.9rem;
+        }
+        th, td { border: 1px solid var(--border); padding: 0.5rem; text-align: left; }
+        th { font-weight: 700; }
+        .topic-1 th { background: #fef3c7; color: #92400e; }
+        .topic-2 th { background: #e0f2fe; color: #0c4a6e; }
+        .topic-3 th { background: #ede9fe; color: #5b21b6; }
+        .topic-4 th { background: #d1fae5; color: #065f46; }
+        .flow {
+            font-family: monospace;
+            text-align: center;
+            padding: 0.75rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            margin: 0.75rem 0;
+        }
+        .connection {
+            background: var(--card-bg);
+            border: 2px dashed var(--border);
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+            text-align: center;
+            font-style: italic;
+            color: #78716c;
+        }
+        .relation-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 0.75rem 0;
+        }
+        .relation-box h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+        .tag {
+            display: inline-block;
+            padding: 0.1rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.85rem;
+            font-family: monospace;
+        }
+        .tag-mkt { background: #fef3c7; color: #92400e; }
+        .tag-op { background: #e0f2fe; color: #0c4a6e; }
+        .tag-prod { background: #ede9fe; color: #5b21b6; }
+        .tag-proc { background: #d1fae5; color: #065f46; }
+        .footer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: #78716c;
+        }
+        .quiz {
+            background: var(--card-bg);
+            border: 2px solid var(--accent);
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+        }
+        .quiz h4 { color: var(--accent); margin-bottom: 0.5rem; }
+        .quiz .options { list-style-type: upper-alpha; }
+        .quiz .options li { margin: 0.3rem 0; cursor: pointer; }
+        @media print {
+            body { padding: 0; max-width: 100%; }
+            .card, .quiz, .relation-box { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <span class="lesson-num">LECCIÓN 01</span>
+    <h1>Mapa General: Organización Empresarial</h1>
+    <p class="subtitle">Los 4 pilares del parcial — Marketing, Operaciones, Producto y Procesos</p>
+</div>
+
+<div class="connection">
+    <strong>¿Por qué importa esta lección?</strong><br>
+    Antes de estudiar cada tema por separado, necesitás ver el panorama completo. Las 4 materias de tu cursada están conectadas: Marketing define <em>qué</em> vender, Ingeniería de Producto define <em>qué</em> se hace, Ingeniería de Procesos define <em>cómo</em> se hace, y Administración de Operaciones lo <em>coordina todo</em>.
+</div>
+
+<!-- ==================== TEMA 1: MARKETING ==================== -->
+<h2 class="topic-1">1. Marketing</h2>
+
+<div class="definition topic-1">
+    Crear, comunicar y compartir valor para satisfacer necesidades convertidas en deseos, en determinado grupo, para beneficio de todos.
+</div>
+
+<h3 class="topic-1">El embudo: Necesidad → Deseo → Demanda</h3>
+<div class="flow">
+    <strong>Necesidad</strong> (carencia) → <strong>Deseo</strong> (cómo la satisfago) → <strong>Demanda</strong> (necesidad + capacidad de pago)
+</div>
+<ul>
+    <li><strong>Necesidad:</strong> Carencia de algo (alimento, vestimenta, educación)</li>
+    <li><strong>Deseo:</strong> La forma concreta de satisfacerla (influyen cultura, gusto, publicidad)</li>
+</ul>
+<div class="key-concept">
+    No alcanza con inventar algo útil: debe responder a una necesidad real y que la gente pueda y quiera pagar.
+</div>
+
+<h3 class="topic-1">5 Filosofías de Dirección</h3>
+<div class="grid-2">
+    <div class="card"><strong>Producción</strong>Producir más y más barato</div>
+    <div class="card"><strong>Producto</strong>Mayor calidad y características técnicas</div>
+    <div class="card"><strong>Ventas</strong>Vender de manera agresiva</div>
+    <div class="card"><strong>Marketing</strong>Identificar necesidades del cliente primero</div>
+</div>
+<div class="definition topic-1">
+    <strong>Marketing social:</strong> Equilibrio entre beneficio de la empresa y bienestar social.<br>
+    <em>"Marketing no es solo vender, sino entender necesidades y construir valor. Objetivo: hacer que la venta sea innecesaria."</em>
+</div>
+
+<h3 class="topic-1">Los 4P (Mezcla de Marketing)</h3>
+<div class="grid-2">
+    <div class="card"><strong>Producto</strong>Qué se vende</div>
+    <div class="card"><strong>Precio</strong>Cuánto cuesta</div>
+    <div class="card"><strong>Plaza</strong>Dónde se vende</div>
+    <div class="card"><strong>Promoción</strong>Cómo se comunica</div>
+</div>
+
+<h3 class="topic-1">5 Pasos del Marketing</h3>
+<ol>
+    <li><strong>Comprender el mercado:</strong> Necesidades, oferta, segmentos</li>
+    <li><strong>Diseñar estrategia:</strong> Segmentación, targeting, propuesta de valor</li>
+    <li><strong>Programa de MKT integrado:</strong> Mezcla de marketing (4P)</li>
+    <li><strong>Construir relaciones:</strong> Marketing relacional, CRM, fidelización</li>
+    <li><strong>Captar valor:</strong> Ventas, rentabilidad, lealtad del cliente</li>
+</ol>
+
+<div class="relation-box">
+    <h4>🔗 Conexión con el resto</h4>
+    Marketing define la <span class="tag tag-mkt">estrategia de mercado</span> que luego Ingeniería de Producto debe traducir en especificaciones técnicas.
+</div>
+
+<!-- ==================== TEMA 2: ADMINISTRACIÓN DE OPERACIONES ==================== -->
+<h2 class="topic-2">2. Administración de Operaciones</h2>
+
+<div class="definition topic-2">
+    Transformar insumos en bienes y servicios, diseñando y controlando procesos productivos. Es el corazón de la organización.
+</div>
+
+<h3 class="topic-2">Enfoque de Sistemas</h3>
+<div class="flow">
+    <strong>Proveedores</strong> → <strong>Transformación</strong> → <strong>Clientes</strong><br>
+    <small>(monitoreo continuo de requisitos y satisfacción)</small>
+</div>
+
+<h3 class="topic-2">Manufactura vs Servicios</h3>
+<table class="topic-2">
+    <tr><th>Dimensión</th><th>Manufactura</th><th>Servicios</th></tr>
+    <tr><td>Tangibilidad</td><td>Bienes físicos, almacenables</td><td>Intangibles</td></tr>
+    <tr><td>Simultaneidad</td><td>Producción y consumo separados</td><td>Se producen y consumen juntos</td></tr>
+    <tr><td>Participación</td><td>Menor interacción</td><td>Cliente participa activamente</td></tr>
+    <tr><td>Foco</td><td>Eficiencia, calidad, inventarios</td><td>Experiencia, disponibilidad</td></tr>
+</table>
+
+<h3 class="topic-2">Tipos de Sistemas de Producción</h3>
+<table class="topic-2">
+    <tr><th>Tipo</th><th>Volumen</th><th>Variedad</th></tr>
+    <tr><td><strong>Taller (Job Shop)</strong></td><td>Bajo</td><td>Alta</td></tr>
+    <tr><td><strong>Lotes (Batch)</strong></td><td>Intermedio</td><td>Controlada</td></tr>
+    <tr><td><strong>Línea de ensamblaje</strong></td><td>Alto</td><td>Baja</td></tr>
+    <tr><td><strong>Producción continua</strong></td><td>Muy alto</td><td>Mínima</td></tr>
+</table>
+
+<h3 class="topic-2">Modos de Producción</h3>
+<div class="grid-2">
+    <div class="card"><strong>Make to Stock</strong>Producir contra pronósticos de demanda</div>
+    <div class="card"><strong>Make to Order</strong>Producir bajo pedido firme</div>
+</div>
+
+<h3 class="topic-2">Estrategia Competitiva: Trade-offs</h3>
+<div class="key-concept">
+    Priorizar costo puede sacrificar flexibilidad. Enfocarse en flexibilidad puede aumentar costos. Hay que decidir en qué dimensiones competir y cuáles sacrificar.
+</div>
+<ul>
+    <li><strong>Costo:</strong> Producir al menor costo posible</li>
+    <li><strong>Tiempo:</strong> Entrega rápida y cumplimiento</li>
+    <li><strong>Calidad:</strong> Productos/servicios superiores</li>
+    <li><strong>Flexibilidad:</strong> Adaptarse a cambios de demanda</li>
+</ul>
+
+<h3 class="topic-2">Ciclo de Vida del Producto → Operaciones</h3>
+<table class="topic-2">
+    <tr><th>Fase</th><th>Configuración operativa</th></tr>
+    <tr><td>Introducción</td><td>Bajo volumen, alta flexibilidad</td></tr>
+    <tr><td>Crecimiento</td><td>Aumento de volumen, estandarización</td></tr>
+    <tr><td>Madurez</td><td>Alto volumen, máxima eficiencia</td></tr>
+    <tr><td>Declive</td><td>Reducción de capacidad, desinversión</td></tr>
+</table>
+
+<h3 class="topic-2">Decisiones Estratégicas</h3>
+<div class="grid-2">
+    <div class="card">
+        <strong>Estructura (largo plazo)</strong>
+        <ul>
+            <li>Capacidad</li>
+            <li>Localización</li>
+            <li>Tecnología de proceso</li>
+            <li>Distribución en planta</li>
+        </ul>
+    </div>
+    <div class="card">
+        <strong>Soporte (corto plazo)</strong>
+        <ul>
+            <li>Calidad (ISO, Six Sigma)</li>
+            <li>Inventarios (JIT, MRP)</li>
+            <li>Mantenimiento</li>
+            <li>Recursos Humanos</li>
+        </ul>
+    </div>
+</div>
+
+<div class="relation-box">
+    <h4>🔗 Conexión con el resto</h4>
+    Las decisiones de <span class="tag tag-op">operaciones</span> deben ser <strong>coherentes</strong> con la estrategia de marketing y las capacidades de ingeniería de producto. Ejemplo: IKEA = costos bajos; Apple = diferenciación.
+</div>
+
+<!-- ==================== TEMA 3: INGENIERÍA DE PRODUCTO ==================== -->
+<h2 class="topic-3">3. Ingeniería de Producto</h2>
+
+<div class="definition topic-3">
+    Traducción del mercado en especificaciones técnicas que aseguran calidad.
+</div>
+
+<h3 class="topic-3">Dos Miradas que Convergen</h3>
+<div class="grid-2">
+    <div class="card">
+        <strong>Mercado</strong>
+        <ul>
+            <li>Resuelve una necesidad</li>
+            <li>Aporta valor</li>
+            <li>Debe ser deseable</li>
+        </ul>
+    </div>
+    <div class="card">
+        <strong>Ingeniería</strong>
+        <ul>
+            <li>Cumple funciones definidas</li>
+            <li>Se puede verificar</li>
+            <li>Se fabrica consistentemente</li>
+        </ul>
+    </div>
+</div>
+
+<h3 class="topic-3">Proceso de Desarrollo</h3>
+<div class="flow">
+    Generación → Tamizado → Desarrollo → Lanzamiento
+</div>
+
+<h3 class="topic-3">Ciclo de Vida del Producto</h3>
+<table class="topic-3">
+    <tr><th>Fase</th><th>Rol de Ing. de Producto</th></tr>
+    <tr><td>Introducción</td><td>Resolver fallas, aprender del uso real</td></tr>
+    <tr><td>Crecimiento</td><td>Estabilizar diseño y especificaciones</td></tr>
+    <tr><td>Madurez</td><td>Reducir costos, mejorar confiabilidad</td></tr>
+    <tr><td>Declive</td><td>Rediseñar, sustituir o gestionar retiro</td></tr>
+</table>
+
+<h3 class="topic-3">Método Iterativo</h3>
+<div class="flow">
+    Prueba → Error → Mejora → (ciclo)
+</div>
+<div class="key-concept">
+    Diseñar NO es inspiración, es un proceso. El diseño no sale perfecto a la primera: el error es parte del aprendizaje.
+</div>
+
+<h3 class="topic-3">Obsolescencia</h3>
+<div class="grid-2">
+    <div class="card"><strong>Tecnológica</strong>Nueva tecnología reemplaza a la anterior</div>
+    <div class="card"><strong>Programada</strong>Vida útil limitada a propósito</div>
+    <div class="card"><strong>Percibida</strong>Funciona pero se ve desactualizado</div>
+</div>
+
+<h3 class="topic-3">Calidad</h3>
+<ul>
+    <li><strong>QFD:</strong> Traduce la voz del cliente en características técnicas</li>
+    <li><strong>Dimensiones:</strong> Desempeño, durabilidad, confiabilidad, estética</li>
+    <li><strong>Control:</strong> Costos de prevención vs costos de fallas</li>
+</ul>
+
+<div class="relation-box">
+    <h4>🔗 Conexión con el resto</h4>
+    Ingeniería de Producto recibe las necesidades de <span class="tag tag-mkt">marketing</span> y las traduce en especificaciones que <span class="tag tag-proc">procesos</span> debe poder fabricar.
+</div>
+
+<!-- ==================== TEMA 4: INGENIERÍA DE PROCESOS ==================== -->
+<h2 class="topic-4">4. Ingeniería de Procesos</h2>
+
+<div class="definition topic-4">
+    Diseña, especifica y mejora la secuencia de operaciones, métodos y recursos para transformar insumos en productos o servicios. Análisis del proceso productivo para máxima eficiencia.
+</div>
+
+<h3 class="topic-4">Rol Estratégico</h3>
+<ul>
+    <li>Alinear operación diaria con capacidad y objetivos</li>
+    <li>Monitorear toda la cadena de valor para calidad</li>
+    <li>Trabajo <strong>interfuncional</strong>: coordina con producto, producción, calidad y mantenimiento</li>
+</ul>
+
+<h3 class="topic-4">6 Factores de Selección del Proceso</h3>
+<ol>
+    <li><strong>Volumen de producción:</strong> ¿Pocas unidades o grandes lotes?</li>
+    <li><strong>Flexibilidad requerida:</strong> ¿Qué tan adaptable debe ser?</li>
+    <li><strong>Inversión disponible:</strong> Costo de equipos y capacitación</li>
+    <li><strong>Calidad exigida:</strong> Tolerancias y repetitividad</li>
+    <li><strong>Disponibilidad tecnológica:</strong> ¿Existe la tecnología?</li>
+    <li><strong>Impacto en costos:</strong> Costo fijo vs variable por unidad</li>
+</ol>
+
+<div class="relation-box">
+    <h4>🔗 Conexión con el resto</h4>
+    Ingeniería de Procesos define <em>cómo</em> se fabrica lo que <span class="tag tag-prod">producto</span> diseña, usando las capacidades de <span class="tag tag-op">operaciones</span> y respondiendo a las demandas de <span class="tag tag-mkt">marketing</span>.
+</div>
+
+<!-- ==================== RESUMEN VISUAL ==================== -->
+<h2>El Circuito Completo</h2>
+<div class="flow" style="font-size: 1rem; line-height: 2;">
+    <span class="tag tag-mkt">MARKETING</span> define QUÉ necesita el mercado<br>
+    ↓<br>
+    <span class="tag tag-prod">ING. DE PRODUCTO</span> traduce en QUÉ se fabrica<br>
+    ↓<br>
+    <span class="tag tag-proc">ING. DE PROCESOS</span> define CÓMO se fabrica<br>
+    ↓<br>
+    <span class="tag tag-op">ADM. DE OPERACIONES</span> coordina TODO el circuito
+</div>
+
+<!-- ==================== AUTOEVALUACIÓN ==================== -->
+<h2>Autoevaluación Rápida</h2>
+
+<div class="quiz">
+    <h4>Pregunta 1</h4>
+    <p>¿Cuál es la diferencia clave entre "necesidad" y "deseo" en marketing?</p>
+    <ul class="options">
+        <li>No hay diferencia, son sinónimos</li>
+        <li>La necesidad es la carencia; el deseo es la forma concreta de satisfacerla</li>
+        <li>El deseo es más importante que la necesidad</li>
+        <li>La necesidad siempre implica capacidad de pago</li>
+    </ul>
+</div>
+
+<div class="quiz">
+    <h4>Pregunta 2</h4>
+    <p>En el enfoque de sistemas de operaciones, ¿qué representa la "caja negra"?</p>
+    <ul class="options">
+        <li>Los proveedores de insumos</li>
+        <li>Los clientes que reciben el producto</li>
+        <li>El proceso de transformación donde se agrega valor</li>
+        <li>El monitoreo continuo de satisfacción</li>
+    </ul>
+</div>
+
+<div class="quiz">
+    <h4>Pregunta 3</h4>
+    <p>¿Qué es el "trade-off" en administración de operaciones?</p>
+    <ul class="options">
+        <li>Un beneficio que se obtiene sin costo</li>
+        <li>La decisión de en qué dimensiones competir y cuáles sacrificar</li>
+        <li>Un tipo de estrategia de bajo costo</li>
+        <li>Un método para reducir inventarios</li>
+    </ul>
+</div>
+
+<div class="quiz">
+    <h4>Pregunta 4</h4>
+    <p>¿Cuál es el rol de Ingeniería de Producto en la fase de "crecimiento" del CVP?</p>
+    <ul class="options">
+        <li>Resolver fallas y aprender del uso real</li>
+        <li>Reducir costos y mejorar confiabilidad</li>
+        <li>Estabilizar diseño y especificaciones</li>
+        <li>Gestionar el retiro del producto</li>
+    </ul>
+</div>
+
+<div class="quiz">
+    <h4>Pregunta 5</h4>
+    <p>¿Qué factor NO se considera al seleccionar un proceso de fabricación?</p>
+    <ul class="options">
+        <li>Volumen de producción</li>
+        <li>Color del producto</li>
+        <li>Inversión disponible</li>
+        <li>Calidad exigida</li>
+    </ul>
+</div>
+
+<!-- ==================== PIE DE PÁGINA ==================== -->
+<div class="footer">
+    <strong>Lección 01 de Organización Empresarial</strong> — Para el parcial.<br>
+    <strong>Fuente:</strong> Notas de clase (14/08, 24/08, 31/08, 07/09).<br>
+    <strong>Referencias:</strong>
+    <a href="../reference/001-marketing.html">Marketing</a> ·
+    <a href="../reference/002-administracion-operaciones.html">Admin. Operaciones</a> ·
+    <a href="../reference/003-ingenieria-producto.html">Ing. Producto</a> ·
+    <a href="../reference/004-ingenieria-procesos.html">Ing. Procesos</a><br>
+    <strong>¿Dudas?</strong> Preguntame cualquier cosa que no te haya quedado clara.
+</div>
+
+</body>
+</html>

@@ -1,0 +1,238 @@
+{
+  "main": {
+    "id": "abbcbdb7d4a1d332",
+    "type": "split",
+    "children": [
+      {
+        "id": "9e15b558a77268b7",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "41db3fc739fe79ee",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "04-Rotacion/05-Rototraslacion.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "05-Rototraslacion"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "20a9676066fe2843",
+    "type": "split",
+    "children": [
+      {
+        "id": "b52ce9a24610488c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "7d8797cf6b1d8ea9",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": true,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorador de archivos"
+            }
+          },
+          {
+            "id": "187810a995d6d958",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Buscar"
+            }
+          },
+          {
+            "id": "f8153b4b61753dba",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Marcadores"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200
+  },
+  "right": {
+    "id": "0a22de600a9d2915",
+    "type": "split",
+    "children": [
+      {
+        "id": "ee400c9f4bfc51ff",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "9589bc25f437ac0e",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Enlaces entrantes"
+            }
+          },
+          {
+            "id": "be89d11806d99147",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Enlaces salientes"
+            }
+          },
+          {
+            "id": "c6935c1bbb46d53b",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Etiquetas"
+            }
+          },
+          {
+            "id": "5534917c4ed88690",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Todas las propiedades"
+            }
+          },
+          {
+            "id": "cae6c503297e83ac",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Esquema"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "pdf-plus:PDF++: Toggle auto-copy": false,
+      "pdf-plus:PDF++: Toggle auto-focus": false,
+      "pdf-plus:PDF++: Toggle auto-paste": false,
+      "obsidian-excalidraw-plugin:Nuevo Bosquejo": false,
+      "switcher:Abrir selector rápido": false,
+      "graph:Abrir vista gráfica": false,
+      "canvas:Crear nuevo lienzo": false,
+      "daily-notes:Abrir la nota de hoy": false,
+      "templates:Insertar plantilla": false,
+      "command-palette:Abrir paleta de comandos": false,
+      "bases:Crear nueva base": false
+    }
+  },
+  "active": "41db3fc739fe79ee",
+  "lastOpenFiles": [
+    "04-Rotacion/01-Cinematica-Rotacional.md",
+    "03-Dinamica/06-Cantidad-de-Movimiento-e-Impulso.md",
+    "03-Dinamica/07-Choques.md",
+    "08-Ejercicios/Ejercicios-nuevos/02_Choques_y_conservacion_momento.md",
+    "08-Ejercicios/Ejercicios-nuevos/01_Cantidad_de_movimiento_e_impulso.md",
+    "03-Dinamica/03-Friccion.md",
+    "03-Dinamica/04-Movimiento-Circular.md",
+    "08-Ejercicios/Ejercicios-nuevos/09_Oscilaciones_MAS.md",
+    "08-Ejercicios/Ejercicios-nuevos/08_Equilibrio_estatico.md",
+    "08-Ejercicios/Ejercicios-nuevos/07_Rodadura_y_rototraslacion.md",
+    "08-Ejercicios/Ejercicios-nuevos/06_Torque_y_momento_angular.md",
+    "08-Ejercicios/Ejercicios-nuevos/05_Inercia_y_energia_rotacional.md",
+    "08-Ejercicios/Ejercicios-nuevos/04_Cinematica_rotacional.md",
+    "08-Ejercicios/Ejercicios-nuevos/03_Centro_de_masas.md",
+    "04-Rotacion/06-Equilibrio-Estatico.md",
+    "04-Rotacion/05-Rototraslacion.md",
+    "04-Rotacion/04-Momento-Angular.md",
+    "04-Rotacion/03-Momento-de-Inercia.md",
+    "04-Rotacion/02-Dinamica-Rotacional.md",
+    "04-Rotacion/Recursos/CINEMÁTICA DEL SÓLIDO - VARIABLES ROTACIONALES - M.C.U.V. - ENERGÍA CINÉTICA ROTACIONAL Y MOMENTO DE INERCIA - IUA.pdf",
+    "04-Rotacion/Recursos/DINAMICA DEL SOLIDO - OTRA FORMA DE EXPRESAR LA SEG. LEY DE NEWTON – RELACION ENTRE Io, Lo y w –ROTOTRASLACION – EQUILIBRIO ESTÁTICO - IUA.pdf",
+    "04-Rotacion/Recursos/DINÁMICA DEL SÓLIDO - MOMENTO DE UNA FUERZA – SEGUNDA LEY DE NEWTON PARA LA ROTACIÓN DE UN SÓLIDO ALREDEDOR DE UN EJE FIJO – MOMENTO ANGULAR – IUA.pdf",
+    "03-Dinamica/Recursos/TRABAJO Y ENERGÍA MECÁNICA - T.T.K. - IUA.pdf",
+    "03-Dinamica/05-Trabajo-y-Energia.md",
+    "00-Planificacion/Recursos/Planificación - Fisica I - 2026.pdf",
+    "Organizacion Empresarial/08-Resumen-Rapido.md",
+    "Organizacion Empresarial/PPT-Marketing.md",
+    "EDA-2026/01-Recursividad-Complejidad/05-Recursividad.md",
+    "EDA-2026/00-Fundamentos/04-Desarrollo-Colaborativo-IA.md",
+    "EDA-2026/00-Fundamentos/03-Control-de-Versiones-Git.md",
+    "EDA-2026/00-Fundamentos/02-Entorno-Java.md",
+    "Organizacion Empresarial/_html-backups/001-mapa-general.html",
+    "Organizacion Empresarial/_html-backups/004-ingenieria-procesos.html",
+    "Organizacion Empresarial/_html-backups/003-ingenieria-producto.html",
+    "Organizacion Empresarial/_html-backups/002-administracion-operaciones.html",
+    "Organizacion Empresarial/_html-backups/001-marketing.html",
+    "ZCapturas/Pasted Image 20260901110715_292.png",
+    "ZCapturas/Pasted image 20260908112217.png",
+    "ZCapturas/Pasted image 20260908112214.png",
+    "ZCapturas/Pasted image 20260908112201.png",
+    "ZCapturas/Pasted image 20260908112141.png",
+    "ZCapturas/Pasted image 20260908112132.png",
+    "ZCapturas/Pasted image 20260907153035.png",
+    "ZCapturas/Pasted image 20260907152739.png",
+    "ZCapturas/Pasted image 20260907151639.png",
+    "ZCapturas/Pasted Image 20260825123122_945.png"
+  ]
+}

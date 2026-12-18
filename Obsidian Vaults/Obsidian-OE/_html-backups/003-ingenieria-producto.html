@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingeniería de Producto - Referencia Rápida</title>
+    <style>
+        :root {
+            --bg: #fafaf9;
+            --fg: #1c1917;
+            --accent: #7c3aed;
+            --border: #d6d3d1;
+            --card-bg: #ffffff;
+            --tag-bg: #ede9fe;
+            --tag-fg: #5b21b6;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Georgia', 'Times New Roman', serif; background: var(--bg); color: var(--fg); line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem; }
+        h1 { font-size: 1.8rem; font-weight: 700; border-bottom: 2px solid var(--accent); padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+        h2 { font-size: 1.2rem; font-weight: 700; color: var(--accent); margin-top: 1.5rem; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .definition { background: var(--card-bg); border-left: 3px solid var(--accent); padding: 0.75rem 1rem; margin: 0.75rem 0; font-style: italic; }
+        ul { padding-left: 1.5rem; margin: 0.5rem 0; }
+        li { margin: 0.25rem 0; }
+        .tag { display: inline-block; background: var(--tag-bg); color: var(--tag-fg); padding: 0.1rem 0.5rem; border-radius: 3px; font-size: 0.85rem; font-family: monospace; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 0.75rem 0; }
+        .card { background: var(--card-bg); border: 1px solid var(--border); padding: 0.75rem; border-radius: 4px; }
+        .card strong { color: var(--accent); }
+        .flow { font-family: monospace; text-align: center; padding: 1rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 4px; margin: 0.75rem 0; font-size: 0.9rem; }
+        table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border); padding: 0.5rem; text-align: left; }
+        th { background: var(--tag-bg); color: var(--tag-fg); font-weight: 700; }
+        @media print { body { padding: 0; max-width: 100%; } .card, tr { break-inside: avoid; } }
+    </style>
+</head>
+<body>
+
+<h1>Ingeniería de Producto</h1>
+
+<h2>Concepto</h2>
+<div class="definition">
+    Traducción del mercado en especificaciones técnicas que aseguran calidad.
+</div>
+
+<h2>Dos Miradas del Producto</h2>
+<div class="grid">
+    <div class="card">
+        <strong>Mirada del Mercado:</strong>
+        <ul>
+            <li>Resuelve una necesidad</li>
+            <li>Aporta valor</li>
+            <li>Competencia por prestaciones, precio, experiencia</li>
+            <li>Debe resultar deseable</li>
+        </ul>
+    </div>
+    <div class="card">
+        <strong>Mirada de la Ingeniería:</strong>
+        <ul>
+            <li>Cumple funciones definidas</li>
+            <li>Se puede especificar y verificar</li>
+            <li>Se fabrica consistentemente</li>
+            <li>Sostiene desempeño en el tiempo</li>
+        </ul>
+    </div>
+</div>
+
+<h2>Tipos de Producto</h2>
+<div class="grid">
+    <div class="card"><strong>Incremental:</strong> Mejoras progresivas en productos existentes</div>
+    <div class="card"><strong>Radical:</strong> Innovaciones que rompen con lo anterior</div>
+</div>
+<div class="definition">Producto vs Proceso: Distinción entre innovaciones de producto (qué se ofrece) y de proceso (cómo se produce).</div>
+
+<h2>Proceso de Desarrollo de Productos</h2>
+<div class="flow">
+    Generación → Tamizado → Desarrollo → Lanzamiento
+</div>
+<ol>
+    <li><strong>Generación:</strong> Ideas innovadoras para nuevos productos</li>
+    <li><strong>Tamizado:</strong> Filtrar ideas viables para desarrollo</li>
+    <li><strong>Desarrollo:</strong> Creación de prototipos y diseño conceptual</li>
+    <li><strong>Lanzamiento:</strong> Introducción del producto al mercado</li>
+</ol>
+
+<h2>Ciclo de Vida del Producto (CVP)</h2>
+<table>
+    <tr><th>Fase</th><th>Características</th><th>Rol de Ing. de Producto</th></tr>
+    <tr><td><strong>Introducción</strong></td><td>Altas inversiones, precios altos, poca competencia</td><td>Resolver fallas, aprender del uso real</td></tr>
+    <tr><td><strong>Crecimiento</strong></td><td>Suben ventas, aparecen competidores</td><td>Estabilizar diseño y especificaciones</td></tr>
+    <tr><td><strong>Madurez</strong></td><td>Mercado saturado, foco en eficiencia</td><td>Reducir costos, mejorar confiabilidad</td></tr>
+    <tr><td><strong>Declive</strong></td><td>Caen ventas, evaluar retiro</td><td>Rediseñar, sustituir o gestionar retiro</td></tr>
+</table>
+
+<h2>Administración del CVP</h2>
+<ul>
+    <li><strong>Innovación continua:</strong> Incorporar nuevas funcionalidades/tecnologías</li>
+    <li><strong>Mejoras incrementales:</strong> Optimizar calidad, reducir costos</li>
+    <li><strong>Reposicionamiento:</strong> Apuntar a nuevos segmentos</li>
+    <li><strong>Retiro planificado:</strong> Salida ordenada cuando no es rentable</li>
+</ul>
+
+<h2>Obsolescencia</h2>
+<table>
+    <tr><th>Tipo</th><th>Descripción</th></tr>
+    <tr><td><strong>Tecnológica</strong></td><td>Nueva tecnología superior reemplaza a la anterior</td></tr>
+    <tr><td><strong>Programada</strong></td><td>Producto diseñado con vida útil limitada a propósito</td></tr>
+    <tr><td><strong>Percibida</strong></td><td>Producto funciona pero se ve desactualizado</td></tr>
+</table>
+
+<h2>Proceso de Diseño de Productos</h2>
+<div class="definition">
+    Diseñar NO es inspiración, es un <strong>proceso</strong> estructurado que reduce el riesgo y asegura que el producto responda a necesidades reales.
+</div>
+
+<h2>Método Iterativo</h2>
+<div class="flow">
+    Prueba → Error → Mejora → (ciclo)
+</div>
+<ul>
+    <li><strong>Prueba:</strong> Construir versión y exponer a usuarios/condiciones reales</li>
+    <li><strong>Error:</strong> Detectar fallas, brechas, puntos de fricción</li>
+    <li><strong>Mejora:</strong> Ajustar aspectos críticos, preparar siguiente versión</li>
+</ul>
+
+<h2>Diseño con Investigación</h2>
+<ul>
+    <li><strong>Testeo con usuarios:</strong> Observar interacción revela problemas invisibles</li>
+    <li><strong>Validación:</strong> Confirmar que responde a necesidad real y es técnicamente viable</li>
+    <li><strong>Prototipos:</strong> Versiones de baja fidelidad, testear rápido y barato</li>
+</ul>
+
+<h2>Ingeniería Concurrente</h2>
+<div class="definition">
+    Diseño, producción y marketing colaboran en paralelo desde el inicio. Reduce ciclos y detecta problemas antes.
+</div>
+
+<h2>Análisis de Valor</h2>
+<div class="grid">
+    <div class="card"><strong>Función:</strong> ¿Qué problemas resuelve? ¿Qué necesidad satisface?</div>
+    <div class="card"><strong>Costo:</strong> ¿Cuánto cuesta fabricarlo? ¿Se puede reducir?</div>
+    <div class="card"><strong>Valor percibido:</strong> ¿El cliente siente que justifica el precio?</div>
+</div>
+
+<h2>Evaluación del Diseño</h2>
+<ul>
+    <li><strong>Costo:</strong> ¿Es viable producirlo a escala?</li>
+    <li><strong>Calidad:</strong> ¿Cumple estándares técnicos?</li>
+    <li><strong>Visibilidad técnica:</strong> ¿Se puede fabricar con recursos disponibles?</li>
+    <li><strong>Aceptación del mercado:</strong> ¿Lo desean y están dispuestos a pagarlo?</li>
+</ul>
+
+<h2>QFD (Despliegue de la Función de Calidad)</h2>
+<div class="definition">
+    Traduce la voz del cliente en características técnicas concretas del producto.
+</div>
+
+<h2>Dimensiones de Calidad</h2>
+<ul>
+    <li><strong>Desempeño y características:</strong> Cómo cumple la función principal</li>
+    <li><strong>Durabilidad y servicio:</strong> Vida útil y asistencia postventa</li>
+    <li><strong>Confiabilidad y conformidad:</strong> Probabilidad de funcionar correctamente</li>
+    <li><strong>Estética y calidad percibida:</strong> Diseño visual y opinión del cliente</li>
+</ul>
+
+<h2>Control de Calidad</h2>
+<div class="grid">
+    <div class="card"><strong>Costos de prevención:</strong> Inversiones en formación y procesos para evitar defectos</div>
+    <div class="card"><strong>Costos de fallas:</strong> Internas (antes del envío) + Externas (tras la venta)</div>
+</div>
+
+<h2>Funciones de Ingeniería</h2>
+<ol>
+    <li><strong>Traducción de requerimientos:</strong> Mercado → especificaciones técnicas</li>
+    <li><strong>Diseño y documentación:</strong> Registrar todos los detalles</li>
+    <li><strong>Soporte a producción:</strong> Apoyo continuo a equipos</li>
+    <li><strong>Gestión de cambios:</strong> Mantener coherencia ante modificaciones</li>
+</ol>
+
+</body>
+</html>

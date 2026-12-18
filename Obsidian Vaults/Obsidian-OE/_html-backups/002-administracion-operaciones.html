@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración de Operaciones - Referencia Rápida</title>
+    <style>
+        :root {
+            --bg: #fafaf9;
+            --fg: #1c1917;
+            --accent: #0369a1;
+            --border: #d6d3d1;
+            --card-bg: #ffffff;
+            --tag-bg: #e0f2fe;
+            --tag-fg: #0c4a6e;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: var(--bg);
+            color: var(--fg);
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+        h1 { font-size: 1.8rem; font-weight: 700; border-bottom: 2px solid var(--accent); padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+        h2 { font-size: 1.2rem; font-weight: 700; color: var(--accent); margin-top: 1.5rem; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .definition { background: var(--card-bg); border-left: 3px solid var(--accent); padding: 0.75rem 1rem; margin: 0.75rem 0; font-style: italic; }
+        ul { padding-left: 1.5rem; margin: 0.5rem 0; }
+        li { margin: 0.25rem 0; }
+        .tag { display: inline-block; background: var(--tag-bg); color: var(--tag-fg); padding: 0.1rem 0.5rem; border-radius: 3px; font-size: 0.85rem; font-family: monospace; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 0.75rem 0; }
+        .card { background: var(--card-bg); border: 1px solid var(--border); padding: 0.75rem; border-radius: 4px; }
+        .card strong { color: var(--accent); }
+        .flow { font-family: monospace; text-align: center; padding: 1rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 4px; margin: 0.75rem 0; font-size: 0.9rem; }
+        table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border); padding: 0.5rem; text-align: left; }
+        th { background: var(--tag-bg); color: var(--tag-fg); font-weight: 700; }
+        @media print { body { padding: 0; max-width: 100%; } .card, tr { break-inside: avoid; } }
+    </style>
+</head>
+<body>
+
+<h1>Administración de Operaciones</h1>
+
+<h2>Concepto</h2>
+<div class="definition">
+    Transformar insumos en bienes y servicios, diseñando y controlando procesos productivos. Es el corazón de la organización.
+</div>
+
+<h2>Enfoque de Sistemas</h2>
+<div class="flow">
+    Proveedores → Proceso de transformación → Clientes<br>
+    <small>(monitoreo continuo de requisitos y satisfacción)</small>
+</div>
+<ul>
+    <li><strong>Proveedores:</strong> Insumos (materiales, info) y recursos (humanos, capital, energía)</li>
+    <li><strong>Transformación:</strong> Caja negra donde ocurre la adición de valor</li>
+    <li><strong>Clientes:</strong> Resultados (bienes físicos, servicios)</li>
+</ul>
+
+<h2>Manufactura vs Servicios</h2>
+<table>
+    <tr><th>Dimensión</th><th>Manufactura</th><th>Servicios</th></tr>
+    <tr><td><strong>Tangibilidad</strong></td><td>Bienes físicos, almacenables</td><td>Intangibles</td></tr>
+    <tr><td><strong>Simultaneidad</strong></td><td>Producción y consumo separados</td><td>Se producen y consumen al mismo tiempo</td></tr>
+    <tr><td><strong>Participación</strong></td><td>Menor interacción del cliente</td><td>El cliente participa activamente</td></tr>
+    <tr><td><strong>Foco</strong></td><td>Eficiencia, calidad, inventarios</td><td>Experiencia del cliente, disponibilidad</td></tr>
+</table>
+<div class="definition">Muchas organizaciones operan en <strong>modelos híbridos</strong> (manufactura + servicio postventa).</div>
+
+<h2>Tipos de Sistemas de Producción</h2>
+<table>
+    <tr><th>Tipo</th><th>Característica</th></tr>
+    <tr><td><strong>Proyecto</strong></td><td>Producción única y no repetitiva</td></tr>
+    <tr><td><strong>Lotes</strong></td><td>Distintos productos por tandas</td></tr>
+    <tr><td><strong>Línea</strong></td><td>Producción en masa, productos estandarizados</td></tr>
+    <tr><td><strong>Continuo</strong></td><td>Proceso ininterrumpido de commodities</td></tr>
+</table>
+
+<h2>Tipologías de Sistemas de Producción</h2>
+<table>
+    <tr><th>Tipología</th><th>Volumen</th><th>Variedad</th><th>Características</th></tr>
+    <tr><td><strong>Taller (Job Shop)</strong></td><td>Bajo</td><td>Alta</td><td>Maquinaria general, personal capacitado</td></tr>
+    <tr><td><strong>Lotes (Batch)</strong></td><td>Intermedio</td><td>Controlada</td><td>Producción por tandas</td></tr>
+    <tr><td><strong>Línea de ensamblaje</strong></td><td>Alto</td><td>Baja</td><td>Trabajo dividido, alta automatización</td></tr>
+    <tr><td><strong>Producción continua</strong></td><td>Muy alto</td><td>Mínima</td><td>24/7, transformaciones ininterrumpidas</td></tr>
+</table>
+
+<h2>Modos de Producción</h2>
+<div class="grid">
+    <div class="card"><strong>Make to Stock:</strong> Producir contra pronósticos de demanda, mantener inventarios</div>
+    <div class="card"><strong>Make to Order:</strong> Producir bajo pedido firme, reducir exceso de inventario</div>
+</div>
+
+<h2>Estrategia Competitiva</h2>
+<ul>
+    <li><span class="tag">Costos</span> Producir al menor costo posible</li>
+    <li><span class="tag">Tiempo</span> Entrega rápida y cumplimiento</li>
+    <li><span class="tag">Calidad</span> Productos/servicios superiores</li>
+    <li><span class="tag">Flexibilidad</span> Adaptarse a cambios de demanda</li>
+</ul>
+<div class="definition">
+    <strong>Trade-off:</strong> Priorizar costo puede sacrificar flexibilidad. Enfocarse en flexibilidad puede aumentar costos. Hay que decidir en qué dimensiones competir y cuáles sacrificar.
+</div>
+
+<h2>Arquitectura Estratégica (3 dimensiones)</h2>
+<ul>
+    <li><strong>Mercado meta:</strong> Público al que se dirige</li>
+    <li><strong>Recursos disponibles:</strong> Materia prima, capital humano</li>
+    <li><strong>Sistema de producción:</strong> Estructura productiva</li>
+</ul>
+
+<h2>Análisis del Micro-ambiente</h2>
+<div class="grid">
+    <div class="card">
+        <strong>Externo:</strong>
+        <ul>
+            <li>Competidores</li>
+            <li>Proveedores</li>
+            <li>Clientes</li>
+            <li>Regulaciones</li>
+            <li>Tecnologías emergentes</li>
+        </ul>
+    </div>
+    <div class="card">
+        <strong>Interno:</strong>
+        <ul>
+            <li>Capacidades productivas</li>
+            <li>Recursos humanos</li>
+            <li>Procesos y sistemas</li>
+            <li>Infraestructura</li>
+            <li>Cultura organizacional</li>
+        </ul>
+    </div>
+</div>
+
+<h2>Ciclo de Vida del Producto y Operaciones</h2>
+<table>
+    <tr><th>Fase</th><th>Característica operativa</th></tr>
+    <tr><td><strong>Introducción</strong></td><td>Bajo volumen, alta flexibilidad</td></tr>
+    <tr><td><strong>Crecimiento</strong></td><td>Aumento de volumen, estandarización</td></tr>
+    <tr><td><strong>Madurez</strong></td><td>Alto volumen, máxima eficiencia</td></tr>
+    <tr><td><strong>Declive</strong></td><td>Reducción de capacidad, desinversión</td></tr>
+</table>
+
+<h2>Decisiones de Estructura Operativa (largo plazo)</h2>
+<ol>
+    <li><strong>Capacidad:</strong> Tamaño, expansión, ubicación</li>
+    <li><strong>Localización:</strong> Selección geográfica</li>
+    <li><strong>Tecnología de proceso:</strong> Tipo de producción</li>
+    <li><strong>Distribución en planta:</strong> Disposición física</li>
+</ol>
+
+<h2>Decisiones de Soporte (corto plazo)</h2>
+<ul>
+    <li><strong>Calidad:</strong> ISO, Six Sigma, no conformidades</li>
+    <li><strong>Inventarios:</strong> Stock, JIT, MRP</li>
+    <li><strong>Mantenimiento:</strong> Correctivo, preventivo, productivo</li>
+    <li><strong>Recursos Humanos:</strong> Capacitación, puestos, incentivos</li>
+</ul>
+
+<h2>Coherencia Estratégica</h2>
+<div class="definition">
+    La estrategia de operaciones debe alinearse con la estrategia general.<br>
+    <strong>IKEA:</strong> Liderazgo en costos y volumen.<br>
+    <strong>Apple:</strong> Diferenciación through calidad y diseño.
+</div>
+
+</body>
+</html>

@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="es" style="color-scheme: dark;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios - Probabilidad y Estadística (Guía 2022)</title>
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --fg: #e4e4e7;
+            --accent: #60a5fa;
+            --muted: #a1a1aa;
+            --border: #27272a;
+            --card-bg: #18181b;
+            --success: #4ade80;
+            --warning: #fbbf24;
+            --tip: #a78bfa;
+            --code-bg: #27272a;
+            --toc-bg: #1e1e22;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: var(--bg);
+            color: var(--fg);
+            line-height: 1.7;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+        h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--accent); }
+        .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+        h2 {
+            font-size: 1.3rem; margin: 2.5rem 0 1rem; color: var(--fg);
+            border-left: 3px solid var(--accent); padding-left: 0.75rem;
+        }
+        .topic-tag {
+            font-size: 0.75rem; background: #1e3a5f; color: var(--accent);
+            padding: 0.15rem 0.5rem; border-radius: 10px; margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+        .exercise {
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 8px; padding: 1.25rem; margin-bottom: 1rem;
+        }
+        .exercise-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+        .exercise-num { font-weight: 700; color: var(--accent); font-size: 1.05rem; }
+        .exercise p { margin-bottom: 0.4rem; }
+        details {
+            margin-top: 0.75rem; border-radius: 6px; overflow: hidden;
+        }
+        summary {
+            cursor: pointer; font-weight: 700; color: var(--success);
+            padding: 0.6rem 1rem; background: #052e16; border-radius: 6px;
+            user-select: none; list-style: none;
+        }
+        summary::-webkit-details-marker { display: none; }
+        summary::before { content: "▶ "; font-size: 0.8em; }
+        details[open] summary::before { content: "▼ "; }
+        details[open] summary { border-radius: 6px 6px 0 0; }
+        .solution-content {
+            padding: 1rem; background: #052e16; border-top: 1px solid #166534;
+            font-size: 0.95rem;
+        }
+        .tip {
+            background: #1e1533; border-left: 3px solid var(--tip);
+            padding: 0.6rem 0.8rem; margin-top: 0.5rem; border-radius: 0 6px 6px 0;
+            font-size: 0.88rem;
+        }
+        .tip-title { font-weight: 700; color: var(--tip); }
+        .warning {
+            background: #1c1917; border-left: 3px solid var(--warning);
+            padding: 0.6rem 0.8rem; margin-top: 0.5rem; border-radius: 0 6px 6px 0;
+            font-size: 0.88rem;
+        }
+        .warning-title { font-weight: 700; color: var(--warning); }
+        code { background: var(--code-bg); padding: 0.1rem 0.25rem; border-radius: 3px; font-size: 0.9em; }
+        .toc { background: var(--toc-bg); padding: 1rem 1.25rem; border-radius: 8px; margin-bottom: 2rem; }
+        .toc h3 { margin-bottom: 0.5rem; font-size: 1rem; }
+        .toc ol { padding-left: 1.2rem; }
+        .toc li { margin-bottom: 0.2rem; font-size: 0.9rem; }
+        .toc a { color: var(--accent); text-decoration: none; }
+        .toc a:hover { text-decoration: underline; }
+        @media print {
+            body { padding: 1rem; }
+            details { break-inside: avoid; }
+            details[open] summary { page-break-after: avoid; }
+            .solution-content { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<h1>Ejercicios: Probabilidad y Estadística</h1>
+<p class="subtitle">Guía de Estudio 2022 — UNC — Ejercicios por tema con soluciones colapsables y tips</p>
+
+<nav class="toc">
+    <h3>Contenido</h3>
+    <ol>
+        <li><a href="#s1">Estadística Descriptiva: conceptos base</a></li>
+        <li><a href="#s2">Tablas de frecuencia y gráficos</a></li>
+        <li><a href="#s3">Cuartiles y diagrama de caja</a></li>
+        <li><a href="#s4">Probabilidad: conceptos base</a></li>
+        <li><a href="#s5">Reglas para operar con probabilidades</a></li>
+        <li><a href="#s6">Independencia de eventos</a></li>
+        <li><a href="#s7">Teorema de la probabilidad total</a></li>
+        <li><a href="#s8">Teorema de Bayes</a></li>
+        <li><a href="#s9">Variable aleatoria</a></li>
+        <li><a href="#s10">Modelos de probabilidad</a></li>
+    </ol>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="s1">1. Estadística Descriptiva: conceptos base <span class="topic-tag">U1</span></h2>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 1.1 — Tipos de variable</span>
+    </div>
+    <p>Una cooperativa telefónica realiza una encuesta a sus abonados. Indicar el tipo de cada variable:</p>
+    <p>a) Número promedio de pulsos por bimestre</p>
+    <p>b) Duración de la llamada más larga del mes</p>
+    <p>c) Color del aparato telefónico</p>
+    <p>d) Facturación del último bimestre</p>
+    <p>e) Ocupación del jefe de familia</p>
+    <p>f) Número de integrantes del grupo familiar</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p><strong>a)</strong> Cuantitativa discreta (conteo de pulsos)</p>
+            <p><strong>b)</strong> Cuantitativa continua (tiempo)</p>
+            <p><strong>c)</strong> Cualitativa nominal (categorías sin orden)</p>
+            <p><strong>d)</strong> Cuantitativa continua (dinero)</p>
+            <p><strong>e)</strong> Cualitativa ordinal (tiene orden pero no distancia exacta)</p>
+            <p><strong>f)</strong> Cuantitativa discreta (conteo de personas)</p>
+            <div class="tip"><span class="tip-title">Tip:</span> Pregunta clave: "¿Se puede contar?" → discreta. "¿Se puede medir en cualquier valor?" → continua. "¿Son categorías?" → cualitativa.</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 1.2 — Población y muestra</span>
+    </div>
+    <p>En un relevamiento sobre alumnos de una carrera universitaria se encontró que entre los que trabajan: 55 son dependientes, 67 independientes, 22 comerciantes, 16 profesionales.</p>
+    <p>a) ¿Qué tipo de variable es "tipo de ocupación"?</p>
+    <p>b) ¿Se pueden calcular medidas analíticas (media, varianza) con estos datos? Fundamentar.</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p><strong>a)</strong> Cualitativa nominal (las categorías no tienen orden natural).</p>
+            <p><strong>b)</strong> No. Solo se pueden calcular frecuencias y proporciones. Las medidas analíticas requieren valores numéricos.</p>
+            <div class="tip"><span class="tip-title">Tip:</span> Con variables cualitativas solo se usan tablas de frecuencia, gráficos de barras y torta. No tiene sentido calcular la "media" de colores.</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 1.3 — Inferencia</span>
+    </div>
+    <p>Un estudio mide la estatura de 500 hombres de Córdoba. ¿Cuál es la población? ¿Cuál es la muestra? ¿Qué se busca con la inferencia?</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p><strong>Población:</strong> Todos los hombres de Córdoba.</p>
+            <p><strong>Muestra:</strong> Los 500 hombres medidos.</p>
+            <p><strong>Inferencia:</strong> Usar los estadísticos muestrales (x̄, s) para hacer afirmaciones sobre la población (μ, σ²) con un nivel de confianza dado.</p>
+            <div class="tip"><span class="tip-title">Tip:</span> La inferencia siempre implica incertidumbre. Por eso se usan intervalos de confianza y pruebas de hipótesis, no solo estimaciones puntuales.</div>
+        </div>
+    </details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s2">2. Tablas de frecuencia y gráficos <span class="topic-tag">U1</span></h2>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 2.1 — Tabla de frecuencias</span>
+    </div>
+    <p>En una encuesta de insatisfacción laboral se registraron las siguientes causas:</p>
+    <table style="margin: 0.5rem 0; font-size: 0.9rem;">
+        <tr><th>Causa</th><th>Frecuencia</th></tr>
+        <tr><td>Infraestructura</td><td>22</td></tr>
+        <tr><td>Horario</td><td>8</td></tr>
+        <tr><td>Capacitación</td><td>6</td></tr>
+        <tr><td>Sueldo</td><td>34</td></tr>
+        <tr><td>Otros</td><td>10</td></tr>
+    </table>
+    <p>a) Ordenar por frecuencias decrecentes (excepto "Otros" al final).</p>
+    <p>b) Calcular frecuencias relativas y dibujar diagrama de barras.</p>
+    <p>c) ¿Qué conclusiones se obtienen?</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p><strong>a)</strong> Sueldo (34), Infraestructura (22), Horario (8), Capacitación (6), Otros (10).</p>
+            <p><strong>b)</strong> Total = 80. Frecuencias relativas:</p>
+            <p>Sueldo: 34/80 = 0.425 | Infra: 22/80 = 0.275 | Horario: 8/80 = 0.10 | Cap: 6/80 = 0.075 | Otros: 10/80 = 0.125</p>
+            <p><strong>c)</strong> El sueldo es la principal causa (42.5%), seguida de infraestructura (27.5%). Juntas explican el 70% de la insatisfacción.</p>
+            <div class="tip"><span class="tip-title">Tip:</span> Diagrama de Pareto: ordenar de mayor a menor. La regla 80-20 dice que ~20% de las causas explican ~80% del problema.</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 2.2 — Datos agrupados</span>
+    </div>
+    <p>Durante 30 días se registraron reclamos diarios: 3,2,5,1,2,4,1,3,0,2,3,4,0,1,2,5,0,2,1,4,3,1,0,2,4,3,2,0,1,2</p>
+    <p>a) Elaborar tabla de frecuencias simples y acumuladas.</p>
+    <p>b) Calcular el porcentaje de días con hasta 2 reclamos.</p>
+    <p>c) Si hay más de 3 reclamos se subcontrata mantenimiento. ¿Qué porcentaje de veces ocurre?</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p><strong>a)</strong></p>
+            <table style="font-size: 0.85rem; margin: 0.3rem 0;">
+                <tr><th>x</th><th>fᵢ</th><th>Fᵢ</th><th>fᵣ</th></tr>
+                <tr><td>0</td><td>5</td><td>5</td><td>5/30</td></tr>
+                <tr><td>1</td><td>6</td><td>11</td><td>6/30</td></tr>
+                <tr><td>2</td><td>8</td><td>19</td><td>8/30</td></tr>
+                <tr><td>3</td><td>5</td><td>24</td><td>5/30</td></tr>
+                <tr><td>4</td><td>4</td><td>28</td><td>4/30</td></tr>
+                <tr><td>5</td><td>2</td><td>30</td><td>2/30</td></tr>
+            </table>
+            <p><strong>b)</strong> P(X≤2) = (5+6+8)/30 = 19/30 ≈ <strong>63.3%</strong></p>
+            <p><strong>c)</strong> P(X>2) = P(X=3)+P(X=4)+P(X=5) = (5+4+2)/30 = 11/30 ≈ <strong>36.7%</strong></p>
+            <div class="tip"><span class="tip-title">Tip:</span> Frecuencia acumulada Fᵢ = suma de fᵢ hasta ese valor. Sirve para responder "¿cuántos tienen ≤ x?" rápidamente.</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 2.3 — Interpretación de gráficos</span>
+    </div>
+    <p>Un histograma de estaturas de 1000 personas tiene forma de campana simétrica con media 170 cm y desvío 10 cm. ¿Qué distribución probablemente tiene la variable? ¿Qué porcentaje de personas mide entre 160 y 180 cm?</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p>Forma de campana simétrica → <strong>distribución Normal</strong>.</p>
+            <p>160 y 180 están a 1σ de la media (170 ± 10).</p>
+            <p>Por la regla empírica 68-95-99.7: entre μ-σ y μ+σ hay <strong>≈68%</strong> de los datos.</p>
+            <div class="tip"><span class="tip-title">Tip:</span> Regla empírica: 68% dentro de 1σ, 95% dentro de 2σ, 99.7% dentro de 3σ. Solo aplica a distribuciones normales.</div>
+        </div>
+    </details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s3">3. Cuartiles y diagrama de caja <span class="topic-tag">U1</span></h2>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 3.1 — Cálculo de cuartiles</span>
+    </div>
+    <p>Datos de duración de una tarea (días): 10, 7, 9, 11, 13, 1, 19</p>
+    <p>a) Ordenar y calcular Q₁, Q₂, Q₃.</p>
+    <p>b) Dibujar el diagrama de caja.</p>
+    <p>c) Calcular rango e interpretar.</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p><strong>a)</strong> Ordenados: 1, 7, 9, 10, 11, 13, 19 (n=7, impar)</p>
+            <p>Q₂ = valor central = <strong>10</strong></p>
+            <p>Q₁ = mediana de {1, 7, 9} = <strong>7</strong></p>
+            <p>Q₃ = mediana de {11, 13, 19} = <strong>13</strong></p>
+            <p><strong>b)</strong></p>
+            <p style="font-family: monospace; background: var(--code-bg); padding: 0.5rem; border-radius: 4px;">1 ────[ 7 | 10 | 13 ]──── 19</p>
+            <p><strong>c)</strong> Rango = 19 − 1 = 18 días. IQR = Q₃ − Q₁ = 6 días.</p>
+            <div class="tip"><span class="tip-title">Tip:</span> El box-plot muestra dispersión y simetría de un vistazo. Si Q₂ está centrado en la caja → simétrico. Si está hacia un lado → asimétrico.</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 3.2 — Datos agrupados, posiciones</span>
+    </div>
+    <p>Datos de puntajes de un curso (n=20): 43, 46, 47, 48, 49, 51, 52, 53, 54, 54, 55, 55, 56, 57, 59, 62, 63, 64, 68, 69</p>
+    <p>Calcular media, mediana, Q₁, Q₃, rango, varianza y desvío estándar.</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p>Media = 1101/20 = <strong>55.05</strong></p>
+            <p>Mediana = (54+55)/2 = <strong>54.5</strong></p>
+            <p>Q₁ = mediana de primeros 10 = (49+51)/2 = <strong>50</strong></p>
+            <p>Q₃ = mediana de últimos 10 = (59+62)/2 = <strong>60.5</strong></p>
+            <p>Rango = 69 − 43 = <strong>26</strong></p>
+            <p>s² = Σ(xᵢ−x̄)²/(n−1) = <strong>46.89</strong></p>
+            <p>s = √46.89 = <strong>6.85</strong></p>
+            <div class="tip"><span class="tip-title">Tip:</span> Con n par, la mediana es el promedio de los dos valores centrales. Con n impar, es el valor central directamente.</div>
+        </div>
+    </details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s4">4. Probabilidad: conceptos base <span class="topic-tag">U2</span></h2>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 4.1 — Espacio muestral</span>
+    </div>
+    <p>Se lanzan dos monedas. a) Definir el espacio muestral. b) Definir X = número de caras. c) Definir el evento "sale al menos una cara".</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p><strong>a)</strong> Ω = {CC, CL, LC, LL} (4 resultados, donde C=cara, L=letter/cruz)</p>
+            <p><strong>b)</strong> X: Ω → ℝ donde X(CC)=2, X(CL)=1, X(LC)=1, X(LL)=0</p>
+            <p><strong>c)</strong> Evento A = {CC, CL, LC} (3 de los 4 resultados)</p>
+            <div class="tip"><span class="tip-title">Tip:</span> El espacio muestral debe ser exhaustivo (incluir todos los resultados posibles) y mutuamente excluyente (un resultado no puede ser dos cosas a la vez).</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 4.2 — Asignación clásica</span>
+    </div>
+    <p>Un dado se lanza una vez. Calcular: a) P(salga un número par) b) P(salga > 4) c) P(salga 7)</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p>Espacio muestral: Ω = {1, 2, 3, 4, 5, 6}, n=6</p>
+            <p><strong>a)</strong> Pares = {2, 4, 6} → P = 3/6 = <strong>0.50</strong></p>
+            <p><strong>b)</strong> >4 = {5, 6} → P = 2/6 = <strong>0.333</strong></p>
+            <p><strong>c)</strong> {7} ∩ Ω = ∅ → P = <strong>0</strong> (evento imposible)</p>
+            <div class="tip"><span class="tip-title">Tip:</span> Regla clásica: P(A) = N° casos favorables / N° total. Solo funciona cuando todos los resultados son equiprobables.</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 4.3 — Enfoque frecuencial</span>
+    </div>
+    <p>Si lanzo un dado 1000 veces y sale el 3 en 180 oportunidades, ¿cuál es la probabilidad estimada de que salga un 3? ¿Por qué difiere de 1/6?</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p>P(3) ≈ 180/1000 = <strong>0.180</strong></p>
+            <p>1/6 ≈ 0.167. La diferencia se debe a la <strong>variabilidad aleatoria</strong>. Con más ensayos, la frecuencia relativa converge a la probabilidad teórica (Ley de los Grandes Números).</p>
+            <div class="tip"><span class="tip-title">Tip:</span> El enfoque frecuencial es la base de la inferencia estadística: estimamos probabilidades observando frecuencias en muestras grandes.</div>
+        </div>
+    </details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s5">5. Reglas para operar con probabilidades <span class="topic-tag">U2</span></h2>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 5.1 — Regla de la suma</span>
+    </div>
+    <p>De un mazo de 40 naipes españoles se extrae una carta. P(REY) = 4/40, P(COPA) = 10/40, P(REY ∩ COPA) = 1/40.</p>
+    <p>Calcular P(REY o COPA).</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p>P(REY ∪ COPA) = P(REY) + P(COPA) − P(REY ∩ COPA)</p>
+            <p>= 4/40 + 10/40 − 1/40 = <strong>13/40 = 0.325</strong></p>
+            <div class="tip"><span class="tip-title">Tip:</span> Siempre restar la intersección. El rey de copas está en ambos conjuntos y se contaría dos veces si no se resta.</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 5.2 — Regla del complemento</span>
+    </div>
+    <p>La probabilidad de que llueva mañana es 0.3. ¿Cuál es la probabilidad de que NO llueva?</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p>P(no llueve) = 1 − P(llueve) = 1 − 0.3 = <strong>0.7</strong></p>
+            <div class="tip"><span class="tip-title">Tip:</span> La regla del complemento es tu mejor amigo cuando calcular P(A) es difícil pero P(Aᶜ) es fácil. Siempre: P(A) + P(Aᶜ) = 1.</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 5.3 — Regla del producto (condicional)</span>
+    </div>
+    <p>En una caja hay 10 piezas: 7 Buenas y 3 Defectuosas. Se extraen 2 sin reposición. Calcular P(las dos sean buenas).</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p>P(B₁ ∩ B₂) = P(B₁) · P(B₂|B₁)</p>
+            <p>= (7/10) × (6/9) = 42/90 ≈ <strong>0.467</strong></p>
+            <div class="tip"><span class="tip-title">Tip:</span> Sin reposición = sin independencia. La segunda extracción depende de la primera. Siempre usar P(A ∩ B) = P(A) · P(B|A).</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 5.4 — Tabla conjunta</span>
+    </div>
+    <p>Encuesta a 1000 clientes ( Sexo × Residencia):</p>
+    <table style="margin: 0.5rem 0; font-size: 0.9rem;">
+        <tr><th></th><th>H Local</th><th>H Alred.</th><th>M Local</th><th>M Alred.</th></tr>
+        <tr><td></td><td>0.17</td><td>0.04</td><td>0.67</td><td>0.12</td></tr>
+    </table>
+    <p>a) P(Alrededores) b) P(Hombre) c) P(Mujer ∩ Local) d) P(Alrededores|Mujer)</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p><strong>a)</strong> P(Alred) = 0.04 + 0.12 = <strong>0.16</strong></p>
+            <p><strong>b)</strong> P(H) = 0.17 + 0.04 = <strong>0.21</strong></p>
+            <p><strong>c)</strong> P(M ∩ Local) = <strong>0.67</strong></p>
+            <p><strong>d)</strong> P(Alred|M) = 0.12/(0.67+0.12) = 0.12/0.79 = <strong>0.1519</strong></p>
+            <div class="tip"><span class="tip-title">Tip:</span> En tablas conjuntas: los totales de filas/columna son probabilidades marginales. Las celdas son conjuntas. Dividir celda/fila = condicional por fila.</div>
+        </div>
+    </details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s6">6. Independencia de eventos <span class="topic-tag">U2</span></h2>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 6.1 — Verificar independencia</span>
+    </div>
+    <p>P(A) = 0.4, P(B) = 0.5, P(A ∩ B) = 0.2. ¿Son independientes?</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p>Test: P(A) · P(B) = 0.4 × 0.5 = 0.20</p>
+            <p>P(A ∩ B) = 0.20</p>
+            <p>Como 0.20 = 0.20 → <strong>Son independientes</strong></p>
+            <div class="tip"><span class="tip-title">Tip:</span> Si un solo casillero de la tabla conjunta no coincide con el producto de marginales, los eventos son dependientes.</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 6.2 — Excluyentes vs Independientes</span>
+    </div>
+    <p>Sean A y B eventos con P(A)=0.3, P(B)=0.4, P(A∪B)=0.7.</p>
+    <p>a) Si son excluyentes, ¿cuánto vale P(A∩B)?</p>
+    <p>b) Si son independientes, ¿cuánto vale P(A∩B)?</p>
+    <p>c) P(A∪B) bajo cada supuesto.</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p><strong>a)</strong> Excluyentes → P(A∩B) = <strong>0</strong></p>
+            <p><strong>b)</strong> Independientes → P(A∩B) = P(A)·P(B) = 0.3×0.4 = <strong>0.12</strong></p>
+            <p><strong>c)</strong> Excluyentes: P(A∪B) = 0.3+0.4 = 0.7 ✓</p>
+            <p>Independientes: P(A∪B) = 0.3+0.4−0.12 = 0.58</p>
+            <div class="warning"><span class="warning-title">Error común:</span> "Excluyentes" y "dependientes" NO son lo mismo. Excluyentes = no pueden ocurrir juntos. Independientes = la ocurrencia de uno no afecta al otro. Dos eventos excluyentes con probabilidad positiva siempre son dependientes.</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 6.3 — Independencia con tabla</span>
+    </div>
+    <p>Tabla de probabilidades conjuntas:</p>
+    <table style="margin: 0.5rem 0; font-size: 0.9rem;">
+        <tr><th></th><th>B₁</th><th>B₂</th><th>Marginal A</th></tr>
+        <tr><td>A₁</td><td>0.30</td><td>0.20</td><td>0.50</td></tr>
+        <tr><td>A₂</td><td>0.10</td><td>0.40</td><td>0.50</td></tr>
+        <tr><td>Marginal B</td><td>0.40</td><td>0.60</td><td>1.00</td></tr>
+    </table>
+    <p>¿Son independientes A y B?</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p>Verificar: ¿P(A₁∩B₁) = P(A₁)·P(B₁)?</p>
+            <p>0.30 ≠ 0.50 × 0.40 = 0.20</p>
+            <p>Como no coinciden → <strong>Son dependientes</strong></p>
+            <div class="tip"><span class="tip-title">Tip:</span> Con una tabla conjunta, basta con que UN casillero falle para que los eventos sean dependientes.</div>
+        </div>
+    </details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s7">7. Teorema de la probabilidad total <span class="topic-tag">U2</span></h2>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 7.1 — Fábrica de aceite</span>
+    </div>
+    <p>Una planta recibe olivares de 3 fincas: Del Sol (15%, 5% mal), Las Tres María (27%, 7%), AgroCatamarca (58%, 17%). ¿P(mal estado)?</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p>P(Mal) = P(Mal|DelSol)·P(DelSol) + P(Mal|TresMarías)·P(TresMarías) + P(Mal|Agro)·P(Agro)</p>
+            <p>= 0.05×0.15 + 0.07×0.27 + 0.17×0.58</p>
+            <p>= 0.0075 + 0.0189 + 0.0986 = <strong>0.1250</strong></p>
+            <div class="tip"><span class="tip-title">Tip:</span> "¿Qué probabilidad tiene el efecto B?" = probabilidad total. Se suman todas las formas en que B puede ocurrir, ponderadas por las causas.</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 7.2 — Dos ascensores</span>
+    </div>
+    <p>P(A)=0.90, P(B)=0.80, P(A∩B)=0.72. ¿Cuál es la probabilidad de que no se deba subir por escalera?</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p>No subir por escalera = A ∪ B</p>
+            <p>P(A∪B) = P(A) + P(B) − P(A∩B) = 0.90 + 0.80 − 0.72 = <strong>0.98</strong></p>
+            <div class="tip"><span class="tip-title">Tip:</span> Verificar independencia: P(A)·P(B) = 0.72 = P(A∩B) → independientes. En este caso, P(A∪B) = P(A)+P(B)−P(A)·P(B).</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 7.3 — Máquinas en paralelo</span>
+    </div>
+    <p>3 máquinas funcionan independientemente. P(falla M1)=0.10, P(falla M2)=0.05, P(falla M3)=0.05. ¿Cuál es la probabilidad de que exactamente 2 fallen?</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p>Fallas posibles: M1M2, M1M3, M2M3</p>
+            <p>P(M1∩M2∩M3ᶜ) = 0.10×0.05×0.95 = 0.00475</p>
+            <p>P(M1∩M2ᶜ∩M3) = 0.10×0.95×0.05 = 0.00475</p>
+            <p>P(M1ᶜ∩M2∩M3) = 0.90×0.05×0.05 = 0.00225</p>
+            <p>Total = <strong>0.01175</strong></p>
+            <div class="tip"><span class="tip-title">Tip:</span> Con máquinas independientes, cada combinación de falla/no falla se multiplica. Sumar todas las combinaciones que cumplen la condición.</div>
+        </div>
+    </details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s8">8. Teorema de Bayes <span class="topic-tag">U2</span></h2>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 8.1 — Dos máquinas</span>
+    </div>
+    <p>M1 produce 40% (5% defectuosos), M2 produce 60% (2% defectuosos). Se extrae un defectuoso. ¿P(M1|D)?</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p>P(M1|D) = P(D|M1)·P(M1) / P(D)</p>
+            <p>P(D) = 0.05×0.40 + 0.02×0.60 = 0.02 + 0.012 = 0.032</p>
+            <p>P(M1|D) = 0.02/0.032 = <strong>0.6258</strong></p>
+            <div class="tip"><span class="tip-title">Tip:</span> Bayes invierte la condición. Numerador = causa específica × efecto|causa. Denominador = todas las causas (prob. total).</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 8.2 — Test médico</span>
+    </div>
+    <p>P(Enfermo)=0.01, P(Positivo|Enfermo)=0.95 (sensibilidad), P(Negativo|Sano)=0.90 (especificidad). Si da positivo, ¿P(Enfermo|+)?</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p>P(Enfermo|+) = P(+|Enfermo)·P(Enfermo) / P(+)</p>
+            <p>P(+) = 0.95×0.01 + 0.10×0.99 = 0.0095 + 0.099 = 0.1085</p>
+            <p>P(Enfermo|+) = 0.0095/0.1085 = <strong>0.0876</strong></p>
+            <div class="warning"><span class="warning-title">Paradoja:</span> Solo 8.76% de los positivos están realmente enfermos. Esto ocurre porque la enfermedad es rara (1%) y el test tiene 10% de falsos positivos.</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 8.3 — Entregas a tiempo</span>
+    </div>
+    <p>Una fábrica entrega a tiempo el 85%. De las entregas a tiempo, 2% tiene defectos en embalaje. De las que llegan tarde, 3% tiene defectos. Si un pedido no tiene defectos, ¿cuál es P(a tiempo)?</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p>P(D) = 0.02×0.85 + 0.03×0.15 = 0.017 + 0.0045 = 0.0215</p>
+            <p>P(D̄) = 1 − 0.0215 = 0.9785</p>
+            <p>P(T∩D̄) = 0.98×0.85 = 0.833</p>
+            <p>P(T|D̄) = 0.833/0.9785 = <strong>0.8513</strong></p>
+            <div class="tip"><span class="tip-title">Tip:</span> Cuando la pregunta es "dado que NO pasó X", calcular primero P(X) y luego 1−P(X). La lógica de Bayes es la misma.</div>
+        </div>
+    </details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s9">9. Variable aleatoria <span class="topic-tag">U2</span></h2>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 9.1 — V.A. discreta: monedas</span>
+    </div>
+    <p>Se lanzan 2 monedas. X = número de caras. a) Distribución de probabilidad. b) F(x). c) P(X<2), P(X≥1).</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p><strong>a)</strong> P(X=0)=1/4, P(X=1)=2/4, P(X=2)=1/4</p>
+            <p><strong>b)</strong> F(x): F(0)=1/4, F(1)=3/4, F(2)=1</p>
+            <p><strong>c)</strong> P(X<2) = P(X=0)+P(X=1) = 3/4 = <strong>0.75</strong></p>
+            <p>P(X≥1) = 1−P(X=0) = 3/4 = <strong>0.75</strong></p>
+            <div class="tip"><span class="tip-title">Tip:</span> La FDA F(x) = P(X≤x) es siempre creciente, empieza en 0 y termina en 1. Es escalonada para discretas.</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 9.2 — V.A. continua: f(x)=2x</span>
+    </div>
+    <p>f(x) = 2x para 0 ≤ x ≤ 1. a) ¿Es f.d.p.? b) F(x). c) P(X<0.9), P(0.6<X<0.9). d) E(X), V(X).</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p><strong>a)</strong> f(x)≥0 ✓ y ∫₀¹ 2x dx = [x²]₀¹ = 1 ✓</p>
+            <p><strong>b)</strong> F(x) = ∫₀ˣ 2t dt = <strong>x²</strong></p>
+            <p><strong>c)</strong> P(X<0.9) = 0.9² = <strong>0.81</strong></p>
+            <p>P(0.6<X<0.9) = 0.81−0.36 = <strong>0.45</strong></p>
+            <p><strong>d)</strong> E(X) = ∫₀¹ 2x² dx = 2/3 = <strong>0.667</strong></p>
+            <p>E(X²) = ∫₀¹ 2x³ dx = 1/2</p>
+            <p>V(X) = 1/2−(2/3)² = 1/2−4/9 = <strong>0.056</strong></p>
+            <div class="warning"><span class="warning-title">Error común:</span> Para continuas, P(X=a) = 0 siempre. No se suman probabilidades, se integran áreas.</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 9.3 — Máquinas paradas (Binomial)</span>
+    </div>
+    <p>3 máquinas, cada una con p(falla)=0.30. X = Nº de máquinas paradas. a) Distribución. b) P(X<2), P(X≥2). c) E(X), V(X).</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p>X ~ Bin(3, 0.30)</p>
+            <p>P(X=0) = 0.343, P(X=1) = 0.441, P(X=2) = 0.189, P(X=3) = 0.027</p>
+            <p><strong>a)</strong> Verificar: 0.343+0.441+0.189+0.027 = 1 ✓</p>
+            <p><strong>b)</strong> P(X<2) = 0.784 | P(X≥2) = 0.216</p>
+            <p><strong>c)</strong> E(X) = np = <strong>0.9</strong> | V(X) = np(1−p) = <strong>0.63</strong></p>
+            <div class="tip"><span class="tip-title">Tip:</span> Si X~Bin(n,p), E=np, V=np(1−p). La distribución es simétrica si p=0.5, asimétrica si p≠0.5.</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 9.4 — Valor esperado: decisión</span>
+    </div>
+    <p>Un empleado elige entre mostrador ($50 fijo) o comisión ($90 calurosa 0.1, $70 templada 0.3, $45 fresca 0.4, $15 fría 0.2). ¿Cuál conviene?</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p>E(comisión) = 90(0.1)+70(0.3)+45(0.4)+15(0.2) = 9+21+18+3 = <strong>$51</strong></p>
+            <p>$51 > $50 → <strong>Conviene la comisión</strong></p>
+            <div class="tip"><span class="tip-title">Tip:</span> E(X) es la ganancia promedio a largo plazo. Si repitiera el trabajo muchas veces, ganaría $51 por noche en promedio con la comisión.</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 9.5 — Propiedades de E y V</span>
+    </div>
+    <p>Si E(X)=5 y V(X)=4, calcular: a) E(3X+2) b) V(2X−1) c) Si X e Y son independientes con E(Y)=2, V(Y)=3, calcular E(X+Y) y V(X+Y).</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p><strong>a)</strong> E(3X+2) = 3E(X)+2 = 3(5)+2 = <strong>17</strong></p>
+            <p><strong>b)</strong> V(2X−1) = 2²V(X) = 4(4) = <strong>16</strong></p>
+            <p><strong>c)</strong> E(X+Y) = E(X)+E(Y) = 5+2 = <strong>7</strong></p>
+            <p>V(X+Y) = V(X)+V(Y) = 4+3 = <strong>7</strong> (solo porque son independientes)</p>
+            <div class="warning"><span class="warning-title">Error común:</span> V(X+Y)=V(X)+V(Y) SOLO si X e Y son independientes. En general: V(X+Y)=V(X)+V(Y)+2Cov(X,Y).</div>
+        </div>
+    </details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s10">10. Modelos de probabilidad <span class="topic-tag">U3</span></h2>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 10.1 — Llantas defectuosas (Binomial)</span>
+    </div>
+    <p>El 10% de las llantas son defectuosas. Se toma un lote de 10. a) ¿Puede modelarse con Binomial? b) P(exactamente 2 defectuosas). c) P(más de 2 defectuosas). d) Media y desvío.</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p><strong>a)</strong> Sí: n=10 fijo, p=0.10 constante, ensayos independientes ✓</p>
+            <p><strong>b)</strong> P(X=2) = C(10,2)·(0.1)²·(0.9)⁸ = 45·0.01·0.4305 = <strong>0.1937</strong></p>
+            <p><strong>c)</strong> P(X>2) = 1−P(X≤2) = 1−[P(0)+P(1)+P(2)] = 1−[0.3487+0.3874+0.1937] = <strong>0.0702</strong></p>
+            <p><strong>d)</strong> E(X) = np = 10×0.1 = <strong>1</strong> | σ = √np(1−p) = √0.9 = <strong>0.949</strong></p>
+            <div class="tip"><span class="tip-title">Tip:</span> Con p=0.10, la distribución es asimétrica a la derecha (cola derecha más larga). La mayoría de los valores están en 0 y 1.</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 10.2 — Múltiple choice (Binomial)</span>
+    </div>
+    <p>Examen de 10 preguntas, 6 para aprobar. Cada pregunta tiene 2 respuestas posibles. a) P(aprobar por azar). b) Si hay 4 opciones por pregunta, ¿P(aprobar)?</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p><strong>a)</strong> p=0.5 (2 opciones). P(X≥6) = P(6)+P(7)+...+P(10)</p>
+            <p>P(X=6) = C(10,6)·(0.5)¹⁰ = 210/1024 = 0.2051</p>
+            <p>P(X≥6) = <strong>0.377</strong></p>
+            <p><strong>b)</strong> p=0.25 (4 opciones). P(X≥6) = Σ C(10,k)·(0.25)ᵏ·(0.75)¹⁰⁻ᵏ</p>
+            <p>P(X≥6) = <strong>0.0197</strong></p>
+            <div class="tip"><span class="tip-title">Tip:</span> Con más opciones, la probabilidad de aprobar por azar baja drásticamente. De 37.7% a 1.97% solo por cambiar de 2 a 4 opciones.</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 10.3 — Llamadas policiales (Poisson)</span>
+    </div>
+    <p>Promedio de 3 llamadas por minuto. a) Proponer modelo. b) P(exactamente 2 llamadas en 1 min). c) P(más de 2). d) E(X), V(X).</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p><strong>a)</strong> <strong>Poisson</strong>: llegadas en un continuo, λ=3 llam/min</p>
+            <p><strong>b)</strong> P(X=2) = e⁻³·3²/2! = 0.0498×9/2 = <strong>0.2240</strong></p>
+            <p><strong>c)</strong> P(X>2) = 1−P(X≤2) = 1−[P(0)+P(1)+P(2)] = 1−[0.0498+0.1494+0.2240] = <strong>0.5974</strong></p>
+            <p><strong>d)</strong> E(X) = λ = <strong>3</strong> | V(X) = λ = <strong>3</strong></p>
+            <div class="tip"><span class="tip-title">Tip:</span> En Poisson, media = varianza. Si s² >> x̄ o s² << x̄, probablemente no es Poisson.</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 10.4 — Desperfectos (Poisson)</span>
+    </div>
+    <p>Una máquina sufre 3 desperfectos por mes. a) P(ninguna detención). b) P(al menos una). c) P(entre 1 y 3). d) P(5 detenciones en 2 meses).</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p>λ = 3 desperfectos/mes</p>
+            <p><strong>a)</strong> P(X=0) = e⁻³ = <strong>0.0498</strong></p>
+            <p><strong>b)</strong> P(X≥1) = 1−P(0) = 1−0.0498 = <strong>0.9502</strong></p>
+            <p><strong>c)</strong> P(1≤X≤3) = P(1)+P(2)+P(3) = 0.1494+0.2240+0.2240 = <strong>0.5974</strong></p>
+            <p><strong>d)</strong> En 2 meses: λ=6. P(X=5) = e⁻⁶·6⁵/5! = <strong>0.1606</strong></p>
+            <div class="tip"><span class="tip-title">Tip:</span> Para Poisson en períodos diferentes, ajustar λ proporcionalmente. Si λ=3/mes, para 2 meses λ=6.</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 10.5 — Aproximación Binomial→Poisson</span>
+    </div>
+    <p>En un proceso se produce 1% de piezas no conformes. Lotes de 250. Calcular P(ninguna no conforme) con: a) Binomial exacta, b) Aproximación de Poisson.</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p>n=250, p=0.01 → λ = np = 2.5</p>
+            <p><strong>a)</strong> Binomial: P(X=0) = (0.99)²⁵⁰ = <strong>0.0811</strong></p>
+            <p><strong>b)</strong> Poisson: P(X=0) = e⁻²·⁵ = <strong>0.0821</strong></p>
+            <p>Diferencia < 1.2%. La aproximación es muy buena.</p>
+            <div class="tip"><span class="tip-title">Tip:</span> Cuándo usar Poisson como aproximación: n grande (≥20) y p pequeño (≤0.05), con np ≤ 5. Aquí n=250, p=0.01, np=2.5 → cumple.</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 10.6 — Viscosidad (Normal)</span>
+    </div>
+    <p>Un espesante tiene viscosidad Normal con μ=20 poises, σ=2. No se aprueba si < 18 o > 22. ¿P(aprobar)?</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p>P(18 ≤ X ≤ 22) = P((18−20)/2 ≤ Z ≤ (22−20)/2)</p>
+            <p>= P(−1 ≤ Z ≤ 1)</p>
+            <p>Por regla empírica: <strong>≈ 68%</strong></p>
+            <p>Exacto: Φ(1)−Φ(−1) = 0.8413−0.1587 = <strong>0.6826</strong></p>
+            <div class="tip"><span class="tip-title">Tip:</span> Siempre estandarizar: Z = (X−μ)/σ. Después buscar en tabla Z o usar la regla 68-95-99.7.</div>
+        </div>
+    </details>
+</div>
+
+<div class="exercise">
+    <div class="exercise-header">
+        <span class="exercise-num">Ej. 10.7 — Máquina de refrescos (Normal)</span>
+    </div>
+    <p>Contenido ~ N(200ml, σ=15ml). a) P(>224ml). b) P(entre 191 y 215ml). c) Vasos de 230ml, ¿cuántos se derramarán en 1000 despachos? d) Contenido x tal que 80% tenga más de x.</p>
+    <details>
+        <summary>Ver solución</summary>
+        <div class="solution-content">
+            <p><strong>a)</strong> P(X>224) = P(Z>(224−200)/15) = P(Z>1.6) = 1−0.9452 = <strong>0.0548</strong></p>
+            <p><strong>b)</strong> P(191<X<215) = P(−0.6<Z<1) = Φ(1)−Φ(−0.6) = 0.8413−0.2743 = <strong>0.5670</strong></p>
+            <p><strong>c)</strong> P(X>230) = P(Z>2) = 0.0228 → 1000×0.0228 ≈ <strong>23 vasos</strong></p>
+            <p><strong>d)</strong> P(X>x) = 0.80 → P(Z<(x−200)/15) = 0.20 → Z = −0.84</p>
+            <p>x = 200+(−0.84)(15) = <strong>187.4 ml</strong></p>
+            <div class="tip"><span class="tip-title">Tip:</span> Para percentiles, buscar Z tal que Φ(Z)=p. El Z del 80% inferior es 0.84, del 20% inferior es −0.84.</div>
+        </div>
+    </details>
+</div>
+
+<p style="margin-top: 2rem; color: var(--muted); font-size: 0.85rem;">
+    Fuente: Guía de Estudio 2022, Facultad de Ciencias Exactas, Físicas y Naturales, UNC.
+    30 ejercicios seleccionados cubriendo los 10 temas del Resumen de Probabilidad.
+</p>
+
+</body>
+</html>

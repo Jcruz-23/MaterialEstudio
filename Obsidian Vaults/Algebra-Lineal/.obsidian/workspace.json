@@ -1,0 +1,238 @@
+{
+  "main": {
+    "id": "abbcbdb7d4a1d332",
+    "type": "split",
+    "children": [
+      {
+        "id": "3d3865b8469ec0f5",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "9352578c3056e412",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "EDA-2026/01-Recursividad-Complejidad/06-Analisis-Algoritmos-BigO.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "06-Analisis-Algoritmos-BigO"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "20a9676066fe2843",
+    "type": "split",
+    "children": [
+      {
+        "id": "b52ce9a24610488c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "7d8797cf6b1d8ea9",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": true,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorador de archivos"
+            }
+          },
+          {
+            "id": "187810a995d6d958",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Buscar"
+            }
+          },
+          {
+            "id": "f8153b4b61753dba",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Marcadores"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200
+  },
+  "right": {
+    "id": "0a22de600a9d2915",
+    "type": "split",
+    "children": [
+      {
+        "id": "ee400c9f4bfc51ff",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "9589bc25f437ac0e",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Enlaces entrantes"
+            }
+          },
+          {
+            "id": "be89d11806d99147",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Enlaces salientes"
+            }
+          },
+          {
+            "id": "c6935c1bbb46d53b",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Etiquetas"
+            }
+          },
+          {
+            "id": "5534917c4ed88690",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Todas las propiedades"
+            }
+          },
+          {
+            "id": "cae6c503297e83ac",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Esquema"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Abrir selector rápido": false,
+      "graph:Abrir vista gráfica": false,
+      "canvas:Crear nuevo lienzo": false,
+      "daily-notes:Abrir la nota de hoy": false,
+      "templates:Insertar plantilla": false,
+      "command-palette:Abrir paleta de comandos": false,
+      "bases:Crear nueva base": false,
+      "pdf-plus:PDF++: Toggle auto-copy": false,
+      "pdf-plus:PDF++: Toggle auto-focus": false,
+      "pdf-plus:PDF++: Toggle auto-paste": false,
+      "obsidian-excalidraw-plugin:Nuevo Bosquejo": false
+    }
+  },
+  "active": "9352578c3056e412",
+  "lastOpenFiles": [
+    "Organizacion Empresarial/08-Resumen-Rapido.md",
+    "Organizacion Empresarial/PPT-Marketing.md",
+    "EDA-2026/01-Recursividad-Complejidad/05-Recursividad.md",
+    "EDA-2026/00-Fundamentos/04-Desarrollo-Colaborativo-IA.md",
+    "EDA-2026/00-Fundamentos/03-Control-de-Versiones-Git.md",
+    "EDA-2026/00-Fundamentos/02-Entorno-Java.md",
+    "EDA-2026/00-Fundamentos/01-Filosofia-de-la-Materia.md",
+    "00-MOC-Facultad.md",
+    "Organizacion Empresarial/PPT01-La-Empresa-Industrial-y-su-Gestion.md",
+    "Organizacion Empresarial/NOTES.md",
+    "Organizacion Empresarial/_html-backups/04-Ingenieria-de-Procesos.md",
+    "Organizacion Empresarial/_html-backups/03-Ingenieria-de-Producto.md",
+    "Organizacion Empresarial/_html-backups/02-Administracion-de-Operaciones.md",
+    "Organizacion Empresarial/PPT05-Ingenieria-de-Procesos.md",
+    "Organizacion Empresarial/PPT04-Ingenieria-de-Producto.md",
+    "Organizacion Empresarial/PPT03-Administracion-de-Operaciones.md",
+    "Organizacion Empresarial/PPT02-Planeamiento-Estrategico.md",
+    "Organizacion Empresarial/02-Administracion-de-Operaciones.md",
+    "Organizacion Empresarial/01-Marketing.md",
+    "Organizacion Empresarial/00-MOC-Organizacion-Empresarial.md",
+    "Organizacion Empresarial/clase 07-09.md",
+    "Organizacion Empresarial/_html-backups/001-mapa-general.html",
+    "Organizacion Empresarial/_html-backups/004-ingenieria-procesos.html",
+    "Organizacion Empresarial/_html-backups/003-ingenieria-producto.html",
+    "Organizacion Empresarial/_html-backups/002-administracion-operaciones.html",
+    "Organizacion Empresarial/_html-backups/001-marketing.html",
+    "Organizacion Empresarial/07-Autoevaluacion.md",
+    "Organizacion Empresarial/06-Conexiones-entre-Temas.md",
+    "Organizacion Empresarial/05-Glosario.md",
+    "Organizacion Empresarial/04-Ingenieria-de-Procesos.md",
+    "Organizacion Empresarial/03-Ingenieria-de-Producto.md",
+    "Organizacion Empresarial/_html-backups",
+    "Organizacion Empresarial/lessons/001-mapa-general.html",
+    "Organizacion Empresarial/reference/004-ingenieria-procesos.html",
+    "Organizacion Empresarial/reference/003-ingenieria-producto.html",
+    "Organizacion Empresarial/reference/002-administracion-operaciones.html",
+    "ZCapturas/Pasted Image 20260901110715_292.png",
+    "ZCapturas/Pasted image 20260908112217.png",
+    "ZCapturas/Pasted image 20260908112214.png",
+    "ZCapturas/Pasted image 20260908112201.png",
+    "ZCapturas/Pasted image 20260908112141.png",
+    "ZCapturas/Pasted image 20260908112132.png",
+    "ZCapturas/Pasted image 20260907153035.png",
+    "ZCapturas/Pasted image 20260907152739.png",
+    "ZCapturas/Pasted image 20260907151639.png",
+    "ZCapturas/Pasted Image 20260825123122_945.png"
+  ]
+}
